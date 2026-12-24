@@ -7,4 +7,6 @@ targets:
   - opencode
 includes: auto
 dependencies:
+  apm:
+    - hyogamurase22/agent-plugins/plugins/development
   mcp: []

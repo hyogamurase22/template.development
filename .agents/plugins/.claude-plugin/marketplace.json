@@ -1,0 +1,12 @@
+{
+  "name": "apm-p-eb8ae044",
+  "owner": {
+    "name": "APM"
+  },
+  "plugins": [
+    {
+      "name": "development",
+      "source": "./development"
+    }
+  ]
+}

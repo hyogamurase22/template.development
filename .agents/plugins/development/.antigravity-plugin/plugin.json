@@ -1,0 +1,6 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "development",
+  "version": "0.1.4",
+  "description": "開発作業支援"
+}
