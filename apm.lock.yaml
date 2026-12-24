@@ -1,0 +1,641 @@
+lockfile_version: '4'
+apm_version: 0.40.0
+manifest_targets:
+- antigravity
+- claude
+- codex
+- opencode
+dependencies: []
+deployments:
+- kind: project-relative
+  target: antigravity
+  value: .agents/skills/design
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: null
+- kind: project-relative
+  target: antigravity
+  value: .agents/skills/design/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:71b00ae9276cfc8d3d740a9d9925d58cf214ef6e52cdc0a7577a7c5bbab7c535
+- kind: project-relative
+  target: antigravity
+  value: .agents/skills/diff
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: null
+- kind: project-relative
+  target: antigravity
+  value: .agents/skills/diff/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:50a189b2d8b1dab41c0ab484963a41f9b96beb2e68e40005aaa10812624859e5
+- kind: project-relative
+  target: antigravity
+  value: .agents/skills/impl
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: null
+- kind: project-relative
+  target: antigravity
+  value: .agents/skills/impl/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:7c0e54550c0eb18f6959f2699c17863331c275f19310accdff75c03cfba34251
+- kind: project-relative
+  target: antigravity
+  value: .agents/skills/init
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: null
+- kind: project-relative
+  target: antigravity
+  value: .agents/skills/init/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:c087d3083973b4f384a712140a5f410adb72b3e16e968e8a0836b60deb1b8928
+- kind: project-relative
+  target: antigravity
+  value: .agents/skills/log
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: null
+- kind: project-relative
+  target: antigravity
+  value: .agents/skills/log/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:19a5379c0d09e78ef37d724d656cbc4d71e65a9f276fcbacaffab4a5dc41e000
+- kind: project-relative
+  target: antigravity
+  value: .agents/skills/mise
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: null
+- kind: project-relative
+  target: antigravity
+  value: .agents/skills/mise/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:935f7885ebb8c7df10364805a59b717dceda192cee014e63ba7c7e6e48341c52
+- kind: project-relative
+  target: antigravity
+  value: .agents/skills/o-dev
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: null
+- kind: project-relative
+  target: antigravity
+  value: .agents/skills/o-dev/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:a091d467c14f4558b5a6eca1e638a2b59b634def22aaac87bb70fcec97f8f104
+- kind: project-relative
+  target: antigravity
+  value: .agents/skills/o-fix
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: null
+- kind: project-relative
+  target: antigravity
+  value: .agents/skills/o-fix/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:f48c5325ee385d08d3009097b66e5420003bc1bef277b3c1ac8a321f7d907591
+- kind: project-relative
+  target: antigravity
+  value: .agents/skills/pr
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: null
+- kind: project-relative
+  target: antigravity
+  value: .agents/skills/pr-fix
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: null
+- kind: project-relative
+  target: antigravity
+  value: .agents/skills/pr-fix/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:2168eb34085ce4acff6313041449a7c7b918f871374d1de0b07040b04461c87d
+- kind: project-relative
+  target: antigravity
+  value: .agents/skills/pr/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:52bc0f285d5ae188962f37d65b6805a445cf1ceaf98435320b3def097bb55581
+- kind: project-relative
+  target: antigravity
+  value: .agents/skills/req
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: null
+- kind: project-relative
+  target: antigravity
+  value: .agents/skills/req/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:f7f6bd5818fda13091789874a5df25624825664bb0a813583afb91c72b4b9f3d
+- kind: project-relative
+  target: antigravity
+  value: .agents/skills/review
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: null
+- kind: project-relative
+  target: antigravity
+  value: .agents/skills/review/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:a82de053b5a9da75b107e2f726f2b883174f24d6100dfebd4d5c665cf357d92a
+- kind: project-relative
+  target: antigravity
+  value: .agents/skills/setup
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: null
+- kind: project-relative
+  target: antigravity
+  value: .agents/skills/setup/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:9d4d94cbddbad5ce282516997a9c70d29b678dd3246d211591d70c1a36758e60
+- kind: project-relative
+  target: antigravity
+  value: .agents/skills/task
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: null
+- kind: project-relative
+  target: antigravity
+  value: .agents/skills/task/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:785982c0d4d78d876e43ad15fd16bd517f27b412310d4ac9673fac4a111cd5fb
+- kind: project-relative
+  target: antigravity
+  value: .agents/skills/test
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: null
+- kind: project-relative
+  target: antigravity
+  value: .agents/skills/test/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:61738f86b71f12f51c752cda7e158b9c0898cc33e1a7aec7e180453cad1ab412
+- kind: project-relative
+  target: claude
+  value: .claude/skills/design
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/design/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:71b00ae9276cfc8d3d740a9d9925d58cf214ef6e52cdc0a7577a7c5bbab7c535
+- kind: project-relative
+  target: claude
+  value: .claude/skills/diff
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/diff/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:50a189b2d8b1dab41c0ab484963a41f9b96beb2e68e40005aaa10812624859e5
+- kind: project-relative
+  target: claude
+  value: .claude/skills/impl
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/impl/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:7c0e54550c0eb18f6959f2699c17863331c275f19310accdff75c03cfba34251
+- kind: project-relative
+  target: claude
+  value: .claude/skills/init
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/init/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:c087d3083973b4f384a712140a5f410adb72b3e16e968e8a0836b60deb1b8928
+- kind: project-relative
+  target: claude
+  value: .claude/skills/log
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/log/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:19a5379c0d09e78ef37d724d656cbc4d71e65a9f276fcbacaffab4a5dc41e000
+- kind: project-relative
+  target: claude
+  value: .claude/skills/mise
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/mise/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:935f7885ebb8c7df10364805a59b717dceda192cee014e63ba7c7e6e48341c52
+- kind: project-relative
+  target: claude
+  value: .claude/skills/o-dev
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/o-dev/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:a091d467c14f4558b5a6eca1e638a2b59b634def22aaac87bb70fcec97f8f104
+- kind: project-relative
+  target: claude
+  value: .claude/skills/o-fix
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/o-fix/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:f48c5325ee385d08d3009097b66e5420003bc1bef277b3c1ac8a321f7d907591
+- kind: project-relative
+  target: claude
+  value: .claude/skills/pr
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/pr-fix
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/pr-fix/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:2168eb34085ce4acff6313041449a7c7b918f871374d1de0b07040b04461c87d
+- kind: project-relative
+  target: claude
+  value: .claude/skills/pr/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:52bc0f285d5ae188962f37d65b6805a445cf1ceaf98435320b3def097bb55581
+- kind: project-relative
+  target: claude
+  value: .claude/skills/req
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/req/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:f7f6bd5818fda13091789874a5df25624825664bb0a813583afb91c72b4b9f3d
+- kind: project-relative
+  target: claude
+  value: .claude/skills/review
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/review/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:a82de053b5a9da75b107e2f726f2b883174f24d6100dfebd4d5c665cf357d92a
+- kind: project-relative
+  target: claude
+  value: .claude/skills/setup
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/setup/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:9d4d94cbddbad5ce282516997a9c70d29b678dd3246d211591d70c1a36758e60
+- kind: project-relative
+  target: claude
+  value: .claude/skills/task
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/task/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:785982c0d4d78d876e43ad15fd16bd517f27b412310d4ac9673fac4a111cd5fb
+- kind: project-relative
+  target: claude
+  value: .claude/skills/test
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/test/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:61738f86b71f12f51c752cda7e158b9c0898cc33e1a7aec7e180453cad1ab412
+local_deployed_files:
+- .agents/skills/design
+- .agents/skills/design/SKILL.md
+- .agents/skills/diff
+- .agents/skills/diff/SKILL.md
+- .agents/skills/impl
+- .agents/skills/impl/SKILL.md
+- .agents/skills/init
+- .agents/skills/init/SKILL.md
+- .agents/skills/log
+- .agents/skills/log/SKILL.md
+- .agents/skills/mise
+- .agents/skills/mise/SKILL.md
+- .agents/skills/o-dev
+- .agents/skills/o-dev/SKILL.md
+- .agents/skills/o-fix
+- .agents/skills/o-fix/SKILL.md
+- .agents/skills/pr
+- .agents/skills/pr-fix
+- .agents/skills/pr-fix/SKILL.md
+- .agents/skills/pr/SKILL.md
+- .agents/skills/req
+- .agents/skills/req/SKILL.md
+- .agents/skills/review
+- .agents/skills/review/SKILL.md
+- .agents/skills/setup
+- .agents/skills/setup/SKILL.md
+- .agents/skills/task
+- .agents/skills/task/SKILL.md
+- .agents/skills/test
+- .agents/skills/test/SKILL.md
+- .claude/skills/design
+- .claude/skills/design/SKILL.md
+- .claude/skills/diff
+- .claude/skills/diff/SKILL.md
+- .claude/skills/impl
+- .claude/skills/impl/SKILL.md
+- .claude/skills/init
+- .claude/skills/init/SKILL.md
+- .claude/skills/log
+- .claude/skills/log/SKILL.md
+- .claude/skills/mise
+- .claude/skills/mise/SKILL.md
+- .claude/skills/o-dev
+- .claude/skills/o-dev/SKILL.md
+- .claude/skills/o-fix
+- .claude/skills/o-fix/SKILL.md
+- .claude/skills/pr
+- .claude/skills/pr-fix
+- .claude/skills/pr-fix/SKILL.md
+- .claude/skills/pr/SKILL.md
+- .claude/skills/req
+- .claude/skills/req/SKILL.md
+- .claude/skills/review
+- .claude/skills/review/SKILL.md
+- .claude/skills/setup
+- .claude/skills/setup/SKILL.md
+- .claude/skills/task
+- .claude/skills/task/SKILL.md
+- .claude/skills/test
+- .claude/skills/test/SKILL.md
+local_deployed_file_hashes:
+  .agents/skills/design/SKILL.md: sha256:71b00ae9276cfc8d3d740a9d9925d58cf214ef6e52cdc0a7577a7c5bbab7c535
+  .agents/skills/diff/SKILL.md: sha256:50a189b2d8b1dab41c0ab484963a41f9b96beb2e68e40005aaa10812624859e5
+  .agents/skills/impl/SKILL.md: sha256:7c0e54550c0eb18f6959f2699c17863331c275f19310accdff75c03cfba34251
+  .agents/skills/init/SKILL.md: sha256:c087d3083973b4f384a712140a5f410adb72b3e16e968e8a0836b60deb1b8928
+  .agents/skills/log/SKILL.md: sha256:19a5379c0d09e78ef37d724d656cbc4d71e65a9f276fcbacaffab4a5dc41e000
+  .agents/skills/mise/SKILL.md: sha256:935f7885ebb8c7df10364805a59b717dceda192cee014e63ba7c7e6e48341c52
+  .agents/skills/o-dev/SKILL.md: sha256:a091d467c14f4558b5a6eca1e638a2b59b634def22aaac87bb70fcec97f8f104
+  .agents/skills/o-fix/SKILL.md: sha256:f48c5325ee385d08d3009097b66e5420003bc1bef277b3c1ac8a321f7d907591
+  .agents/skills/pr-fix/SKILL.md: sha256:2168eb34085ce4acff6313041449a7c7b918f871374d1de0b07040b04461c87d
+  .agents/skills/pr/SKILL.md: sha256:52bc0f285d5ae188962f37d65b6805a445cf1ceaf98435320b3def097bb55581
+  .agents/skills/req/SKILL.md: sha256:f7f6bd5818fda13091789874a5df25624825664bb0a813583afb91c72b4b9f3d
+  .agents/skills/review/SKILL.md: sha256:a82de053b5a9da75b107e2f726f2b883174f24d6100dfebd4d5c665cf357d92a
+  .agents/skills/setup/SKILL.md: sha256:9d4d94cbddbad5ce282516997a9c70d29b678dd3246d211591d70c1a36758e60
+  .agents/skills/task/SKILL.md: sha256:785982c0d4d78d876e43ad15fd16bd517f27b412310d4ac9673fac4a111cd5fb
+  .agents/skills/test/SKILL.md: sha256:61738f86b71f12f51c752cda7e158b9c0898cc33e1a7aec7e180453cad1ab412
+  .claude/skills/design/SKILL.md: sha256:71b00ae9276cfc8d3d740a9d9925d58cf214ef6e52cdc0a7577a7c5bbab7c535
+  .claude/skills/diff/SKILL.md: sha256:50a189b2d8b1dab41c0ab484963a41f9b96beb2e68e40005aaa10812624859e5
+  .claude/skills/impl/SKILL.md: sha256:7c0e54550c0eb18f6959f2699c17863331c275f19310accdff75c03cfba34251
+  .claude/skills/init/SKILL.md: sha256:c087d3083973b4f384a712140a5f410adb72b3e16e968e8a0836b60deb1b8928
+  .claude/skills/log/SKILL.md: sha256:19a5379c0d09e78ef37d724d656cbc4d71e65a9f276fcbacaffab4a5dc41e000
+  .claude/skills/mise/SKILL.md: sha256:935f7885ebb8c7df10364805a59b717dceda192cee014e63ba7c7e6e48341c52
+  .claude/skills/o-dev/SKILL.md: sha256:a091d467c14f4558b5a6eca1e638a2b59b634def22aaac87bb70fcec97f8f104
+  .claude/skills/o-fix/SKILL.md: sha256:f48c5325ee385d08d3009097b66e5420003bc1bef277b3c1ac8a321f7d907591
+  .claude/skills/pr-fix/SKILL.md: sha256:2168eb34085ce4acff6313041449a7c7b918f871374d1de0b07040b04461c87d
+  .claude/skills/pr/SKILL.md: sha256:52bc0f285d5ae188962f37d65b6805a445cf1ceaf98435320b3def097bb55581
+  .claude/skills/req/SKILL.md: sha256:f7f6bd5818fda13091789874a5df25624825664bb0a813583afb91c72b4b9f3d
+  .claude/skills/review/SKILL.md: sha256:a82de053b5a9da75b107e2f726f2b883174f24d6100dfebd4d5c665cf357d92a
+  .claude/skills/setup/SKILL.md: sha256:9d4d94cbddbad5ce282516997a9c70d29b678dd3246d211591d70c1a36758e60
+  .claude/skills/task/SKILL.md: sha256:785982c0d4d78d876e43ad15fd16bd517f27b412310d4ac9673fac4a111cd5fb
+  .claude/skills/test/SKILL.md: sha256:61738f86b71f12f51c752cda7e158b9c0898cc33e1a7aec7e180453cad1ab412

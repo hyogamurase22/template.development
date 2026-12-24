@@ -1,0 +1,10 @@
+name: template-development
+version: 0.1.0
+targets:
+  - codex
+  - antigravity
+  - claude
+  - opencode
+includes: auto
+dependencies:
+  mcp: []

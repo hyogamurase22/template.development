@@ -17,22 +17,22 @@ argument-hint: "[テスト対象のパスやパターン (optional)]"
 
 プロジェクトの設定ファイルからテストランナーを検出する:
 
-| ファイル                                 | テストコマンド                      |
-| ---------------------------------------- | ----------------------------------- |
-| `jest.config.*` / `package.json` (jest)  | `make test` または `npx jest`       |
-| `vitest.config.*`                        | `make test` または `npx vitest run` |
-| `pytest.ini` / `pyproject.toml` (pytest) | `make test` または `pytest`         |
-| `go.mod`                                 | `go test ./...`                     |
-| `Cargo.toml`                             | `cargo test`                        |
+| ファイル                                 | テストコマンド                          |
+| ---------------------------------------- | --------------------------------------- |
+| `jest.config.*` / `package.json` (jest)  | `mise run test` または `npx jest`       |
+| `vitest.config.*`                        | `mise run test` または `npx vitest run` |
+| `pytest.ini` / `pyproject.toml` (pytest) | `mise run test` または `pytest`         |
+| `go.mod`                                 | `go test ./...`                         |
+| `Cargo.toml`                             | `cargo test`                            |
 
-`make test` ターゲットが存在する場合は優先的に使用する。
+`mise.toml` に `test` タスクが存在する場合は優先的に使用する。
 
 ### 2. テストの実行
 
 `$ARGUMENTS` が指定されている場合は、対象を絞ってテストを実行する。
 
 ```bash
-make test
+mise run test
 ```
 
 または対象を指定:

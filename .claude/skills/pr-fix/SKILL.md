@@ -8,7 +8,7 @@ argument-hint: "[PR 番号またはブランチ名 (optional)]"
 
 PR のステータスチェックとレビューコメントを確認し、問題を分析する。
 
-**重要: Claude がコードを直接変更することはしない。** 自動修正コマンド（`make format` 等）の実行は許可されるが、それ以外の問題はすべて `/log ai` で LOG.md に記録し、`/task` → `/impl` のフローで対応する。
+**重要: エージェントがコードを直接変更することはしない。** 自動修正コマンド（`mise run format` 等）の実行は許可されるが、それ以外の問題はすべて `/log ai` で LOG.md に記録し、`/task` → `/impl` のフローで対応する。
 
 ## Procedure
 
@@ -45,7 +45,7 @@ gh run view <run-id> --log-failed
 以下のコマンドを実行して修正する:
 
 ```bash
-make format   # Prettier + markdownlint の自動修正
+mise run format
 ```
 
 #### 自動修正コマンドで解決できないもの
@@ -78,7 +78,7 @@ gh api repos/{owner}/{repo}/pulls/{number}/comments
 自動修正コマンドを実行した場合、CI と同じチェックをローカルで実行する:
 
 ```bash
-make lint
+mise run lint
 ```
 
 ### 5. コミットとプッシュ
