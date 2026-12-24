@@ -37,6 +37,8 @@ rules:
 
 ignore: |
   node_modules/
+  apm_modules/
+  apm.lock.yaml
   .git/
   venv/
   .venv/

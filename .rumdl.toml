@@ -1,0 +1,14 @@
+[global]
+disable = [
+  "MD013", # Line length
+  "MD024", # Duplicate headings
+  "MD033", # Inline HTML
+  "MD034", # Bare URLs
+  "MD036", # Emphasis used instead of a heading
+  "MD041", # First line heading
+]
+exclude = [
+  "apm_modules",
+  "node_modules",
+  "tmp",
+]
