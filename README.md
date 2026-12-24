@@ -1,84 +1,62 @@
 # template.development
 
-## 概要
-
-プロジェクトの立ち上げを加速するための開発テンプレートリポジトリ。標準化されたプロジェクト構成、CI/CD、開発コンテナ、GitHub テンプレート、そして Claude Code によるAI支援開発のスキルセットを同梱している。
-
-## 特徴
-
-- **Dev Containers** — VSCode ですぐに使える開発環境
-- **Docker Compose** — マルチサービスの環境管理
-- **GitHub テンプレート** — Issue / PR テンプレートの標準化
-- **CI/CD** — Prettier, markdownlint, yamllint, actionlint による自動チェック
-- **Conventional Commits** — commitlint + husky によるコミット規約の強制
-- **Claude Code スキル** — AI支援開発の13スキルセット
+アプリケーション開発向けのテンプレートリポジトリ。`template.utils` の土台（`mise` によるツール・タスク管理、CI、APM 構成）に、DevContainer・Docker Compose テンプレート、ドキュメント駆動の開発フロー、および開発用スキル群を加えている。
 
 ## ディレクトリ構成
 
 ```text
 .
-├── app/                    # アプリケーションソースコード
-│   ├── client/             # フロントエンド
-│   └── server/             # バックエンド
-├── docs/                   # プロジェクトドキュメント
-│   ├── REQUIREMENTS.md     # 仕様書
-│   ├── DESIGN.md           # 設計書
-│   ├── TASK.md             # タスクリスト
-│   ├── LOG.md              # 開発ログ
-│   └── research/           # 市場調査
-├── .claude/skills/         # Claude Code カスタムスキル
-├── .github/                # GitHub Actions, テンプレート
-├── .husky/                 # Git フック
-└── .devcontainer/          # 開発コンテナ設定
+├── app/                # アプリケーションソースコード・Docker Compose テンプレート
+├── docs/               # プロジェクトドキュメント（仕様・設計・タスク・開発ログ）
+├── .apm/skills/        # 開発用スキルのソース（apm install で各ターゲットへ展開）
+├── .devcontainer/      # DevContainer 設定テンプレート
+├── .github/            # GitHub Actions、Issue / PR テンプレート、Dependabot 設定
+├── .vscode/            # VS Code 設定
+├── AGENTS.md           # プロジェクト共通のエージェント向け指示
+├── apm.yml             # APM 設定（対応ターゲット・依存・MCP 管理）
+└── mise.toml           # 開発ツールとタスク定義
 ```
 
-## セットアップ
+## クイックスタート
 
-### 前提条件
-
-- [Docker](https://www.docker.com/)
-- [Node.js](https://nodejs.org/)（commitlint, Prettier 用）
-- [Dev Containers](https://containers.dev/) 拡張機能（VSCode 用、任意）
-- UNIX/Linux 系 OS（Windows は WSL2 を推奨）
-
-### クイックスタート
-
-1. リポジトリをクローンする
+1. GitHub の「Use this template」から新規リポジトリを作成し、クローンする
 
    ```bash
    git clone <repo-url> <project-name>
    cd <project-name>
    ```
 
-2. Claude Code でプロジェクトをセットアップする
+2. ツールとエージェント設定をセットアップする
 
    ```bash
-   /setup
+   mise trust
+   mise install
+   apm install
    ```
 
-   `/setup` が依存関係のインストール（`make install`）、各種設定ファイルの更新を一括で行う。
+3. AI エージェントで `/setup` を実行し、プロジェクト情報・`apm.yml`・`mise.toml`・`README.md` を初期化する
 
 ## 開発フローとスキル
 
-このテンプレートは、4つのドキュメントを中心にした開発フローを採用している。各工程に対応する Claude Code スキルを使って AI と協働で開発を進める。
+4つのドキュメントを中心にした開発フローを採用している。各工程に対応するスキルは `.apm/skills/` に定義されている。
 
 ```mermaid
 graph TD
-  REQ["📄 REQUIREMENTS.md\n仕様書"]
-  DES["📄 DESIGN.md\n設計書"]
-  TASK["📄 TASK.md\nタスクリスト"]
-  CODE["💻 ソースコード"]
-  LOG["📄 LOG.md\n開発ログ"]
+  REQ["REQUIREMENTS.md\n仕様書"]
+  DES["DESIGN.md\n設計書"]
+  TASK["TASK.md\nタスクリスト"]
+  CODE["ソースコード"]
+  LOG["LOG.md\n開発ログ"]
 
   REQ -->|"設計（/design）"| DES
   DES -->|"タスク分解（/task）"| TASK
   TASK -->|"実装（/impl）"| CODE
 
-  CODE -->|"設計との乖離を記録\n（/impl が自動記録）"| LOG
-  CODE -->|"オペレーターの\nフィードバック（/log）"| LOG
-  CODE -.->|"ドキュメントとの\n差分チェック（/diff）"| LOG
+  CODE -->|"設計との乖離を記録（/impl）"| LOG
+  CODE -->|"フィードバック（/log）"| LOG
+  CODE -.->|"差分チェック（/diff）"| LOG
 
-  LOG -->|"AI 分析・\nコメント付与（/log）"| LOG
+  LOG -->|"AI 分析・コメント付与（/log）"| LOG
 
   LOG -.->|"軽微: タスク追加（/task）"| TASK
   LOG -.->|"中程度: 設計変更（/design）"| DES
@@ -88,64 +66,25 @@ graph TD
   DES -->|"連鎖更新（/task）"| TASK
 ```
 
-### 順方向（計画→実装）
+### 基本の流れ
 
-1. **仕様書を書く**（`/req`）— プロダクトのビジョン、機能要件、非機能要件を定義する
-2. **設計書を書く**（`/design`）— 仕様書を基に、実装に迷わないレベルの設計を作成する
-3. **タスクに分解する**（`/task`）— 設計書を基に、上から順にやれば完成するタスクリストを作る
-4. **実装する**（`/impl`）— タスクリストに従ってコードを書く
-5. **レビュー→コミット→PR**（`/review` → `/commit` → `/pr`）
+- **新規開始**: `/setup` → `/req` → `/design` → `/task` → `/impl` → `/test` → `/review` → `/pr`
+- **セッション開始**: `/init` でプロジェクトの現状を把握
+- **フィードバック対応**: `/log` に記録し、影響範囲に応じて `/task`・`/design`・`/req` へ反映（`/o-dev`・`/o-fix` で連続実行も可能）
 
-### フィードバックループ
+## スキルの編集
 
-実装中やレビュー後に気づいたことは、開発ログ（LOG.md）に記録する。オペレーターも AI もログに発言でき、AI が分析してコメントを返し、影響範囲に応じた対応を提案する。
-
-- **軽微**（ボタンの位置ずれ等）→ `/task` でタスク追加して対応
-- **中程度**（フィルター機能の追加等）→ `/design` で設計を更新してから `/task` でタスク化
-- **大きい**（認証方式の変更等）→ `/req` で仕様から見直し
-
-### 主要なスキル一覧
-
-| スキル             | コマンド    | 説明                                               |
-| ------------------ | ----------- | -------------------------------------------------- |
-| セッション初期化   | `/init`     | プロジェクトの状態を把握してサマリーを出力する     |
-| 仕様書             | `/req`      | REQUIREMENTS.md を作成・更新する                   |
-| 設計書             | `/design`   | DESIGN.md を作成・更新する                         |
-| タスク分解         | `/task`     | TASK.md の作成、または個別タスクの追加             |
-| 実装               | `/impl`     | タスクに従ってコードを書く                         |
-| コードレビュー     | `/review`   | 未コミットの変更をレビューする                     |
-| 開発ログ           | `/log`      | フィードバックの記録・AI 分析                      |
-| ドキュメント差分   | `/diff`     | ドキュメントとコードの乖離を検出して LOG.md に記録 |
-| コミット           | `/commit`   | Conventional Commits でコミットする                |
-| PR 作成            | `/pr`       | プルリクエストを作成する                           |
-| PR 修正            | `/pr-fix`   | CI 失敗 + レビュー指摘を分析し LOG.md に記録する   |
-| Makefile 更新      | `/makefile` | プロジェクトに必要なコマンドを Makefile に反映する |
-| プロジェクト初期化 | `/setup`    | テンプレートから新規プロジェクトをセットアップする |
-
-### 使い方の例
-
-**新規プロジェクト開始:**
-
-```text
-/setup → /req → /design → /task → /impl → /review → /commit → /pr
-```
-
-**フィードバック対応:**
-
-```text
-/log ここの画面遷移がわかりにくい → /log → /design → /task → /impl
-```
-
-**セッション開始:**
-
-```text
-/init → 状況を確認 → 作業を開始
-```
+スキルは `.apm/skills/` で編集し、変更後にリポジトリルートで `apm install` を実行する。生成されたファイルと `apm.lock.yaml` もあわせてコミットする。
 
 ## コマンド
 
-すべての操作は `make` コマンドから実行する。利用可能なコマンドは `make help` で確認できる。
+利用可能なタスクは [mise.toml](mise.toml) を参照（`mise tasks` でも一覧表示可能）。
+
+```bash
+mise run format
+mise run lint
+```
 
 ## ライセンス
 
-[MIT](LICENSE)
+[LICENSE](LICENSE) を参照。
