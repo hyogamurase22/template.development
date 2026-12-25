@@ -9,6 +9,7 @@
     "ignoreUnknown": true,
     "includes": [
       "**",
+      "!app",
       "!**/node_modules",
       "!**/vendor",
       "!**/apm_modules",
