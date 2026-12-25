@@ -1,33 +1,70 @@
 name: Dependabot Auto-merge
 
 on:
-  pull_request_target: # zizmor: ignore[dangerous-triggers] Uses the base branch workflow and never checks out PR code.
-    branches: [main]
-    types: [opened, reopened, synchronize, labeled]
+  workflow_run: # zizmor: ignore[dangerous-triggers] Reads GitHub metadata only.
+    workflows: ["Lint"]
+    types: [completed]
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
-  cancel-in-progress: true
+  group: ${{ github.workflow }}-${{ github.event.workflow_run.head_sha }}
+  cancel-in-progress: false
 
 permissions: {}
 
 jobs:
   dependabot-auto-merge:
-    name: Dependabot Auto-merge
+    name: Merge security fix after CI
     if: >-
-      github.event.pull_request.user.login == 'dependabot[bot]' &&
-      github.event.pull_request.head.repo.full_name == github.repository &&
-      contains(github.event.pull_request.labels.*.name, 'dependabot-security')
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
+      actions: read
       contents: write
-      pull-requests: write
+      pull-requests: read
 
     steps:
-      - name: Enable auto-merge for the security fix
+      - name: Verify the PR and merge the tested revision
+        shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-          PR_HEAD: ${{ github.event.pull_request.head.sha }}
-        run: gh pr merge --repo "$GITHUB_REPOSITORY" "$PR_NUMBER" --auto --merge --match-head-commit "$PR_HEAD"
+          CI_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          CI_HEAD: ${{ github.event.workflow_run.head_sha }}
+          CI_WORKFLOWS: lint.yml
+        run: |
+          repo="repos/$GITHUB_REPOSITORY"
+          owner="${GITHUB_REPOSITORY%%/*}"
+          prs=$(gh api --method GET "$repo/pulls" \
+            -f state=open -f base=main -f head="$owner:$CI_BRANCH")
+          pr_number=$(jq -r --arg sha "$CI_HEAD" \
+            --arg repo "$GITHUB_REPOSITORY" '
+            [.[] | select(
+              .user.login == "dependabot[bot]" and
+              .head.sha == $sha and .head.repo.full_name == $repo and
+              (.draft | not) and any(.labels[]; .name == "dependabot-security")
+            )] | if length == 1 then .[0].number else empty end
+          ' <<< "$prs")
+          if [[ -z "$pr_number" ]]; then
+            echo "No open Dependabot security PR matches this revision."
+            exit 0
+          fi
+
+          read -r -a workflows <<< "$CI_WORKFLOWS"
+          for workflow in "${workflows[@]}"; do
+            runs=$(gh api --method GET \
+              "$repo/actions/workflows/$workflow/runs" -f event=pull_request \
+              -f head_sha="$CI_HEAD" -f branch="$CI_BRANCH" -F per_page=1)
+            if ! jq -e --argjson pr "$pr_number" '
+              .workflow_runs[0] | .conclusion == "success" and
+              any(.pull_requests[]?; .number == $pr and .base.ref == "main")
+            ' <<< "$runs" >/dev/null; then
+              echo "$workflow has no successful run for this PR revision."
+              exit 0
+            fi
+          done
+
+          gh api --method PUT "$repo/pulls/$pr_number/merge" \
+            -f sha="$CI_HEAD" -f merge_method=merge |
+            jq -e '.merged == true'
