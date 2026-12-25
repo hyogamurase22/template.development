@@ -1,6 +1,5 @@
 [tools]
-node = "24"
-prettier = "latest"
+biome = "2.6.12"
 "pypi:rumdl" = "latest"
 yamllint = "latest"
 "github:jdx/arbitre" = "3.1.0"
@@ -8,13 +7,13 @@ yamllint = "latest"
 [tasks.format]
 description = "Format files"
 run = [
-  "prettier --write .",
+  "biome format --write .",
   "rumdl check --fix .",
 ]
 
 [tasks."format:check"]
 description = "Check formatting"
-run = "prettier --check ."
+run = "biome format ."
 
 [tasks."lint:markdown"]
 description = "Lint Markdown files"
