@@ -1,11 +1,12 @@
 name: Dependabot Auto-merge
 
 on:
-  pull_request:
-    types: [opened, synchronize]
+  pull_request_target: # zizmor: ignore[dangerous-triggers] Uses the base branch workflow and never checks out PR code.
+    branches: [main]
+    types: [opened, reopened, synchronize, labeled]
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
   cancel-in-progress: true
 
 permissions: {}
@@ -13,17 +14,20 @@ permissions: {}
 jobs:
   dependabot-auto-merge:
     name: Dependabot Auto-merge
+    if: >-
+      github.event.pull_request.user.login == 'dependabot[bot]' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      contains(github.event.pull_request.labels.*.name, 'dependabot-security')
     runs-on: ubuntu-latest
-    timeout-minutes: 10
-    if: github.event.pull_request.user.login == 'dependabot[bot]'
+    timeout-minutes: 5
     permissions:
       contents: write
       pull-requests: write
 
     steps:
-      - name: Auto-merge Dependabot PR
-        uses: fastify/github-action-merge-dependabot@73ec4cbb5e56df5591eae286972d5b2201ffe90f # v3
-        with:
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          target: minor
-          merge-method: merge
+      - name: Enable auto-merge for the security fix
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: gh pr merge --repo "$GITHUB_REPOSITORY" "$PR_NUMBER" --auto --merge --match-head-commit "$PR_HEAD"
