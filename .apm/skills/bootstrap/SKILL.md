@@ -74,7 +74,7 @@ apm install
 
 ### 7. GitHub リポジトリ設定の初期化
 
-リポジトリの基本設定と、`.github/dependabot.yml`・`.github/workflows/dependabot-auto-merge.yml` が機能するための設定を行う:
+リポジトリの基本設定・最小限のブランチ保護・Dependabot 設定を行う:
 
 ```bash
 gh repo edit --description "<簡単な説明>" --delete-branch-on-merge
@@ -84,6 +84,29 @@ gh label create dependabot-security \
   --force
 gh api --method PUT "repos/{owner}/{repo}/vulnerability-alerts"
 gh api --method PUT "repos/{owner}/{repo}/automated-security-fixes"
+```
+
+デフォルトブランチと `main` の削除・force push を禁止する Ruleset を作成する（同名の Ruleset が既にある場合はスキップする）:
+
+```bash
+gh api "repos/{owner}/{repo}/rulesets" --jq '.[].name' | grep -Fxq "Restrict Dangerous Operation in Branch" || \
+gh api --method POST "repos/{owner}/{repo}/rulesets" --input - <<'EOF'
+{
+  "name": "Restrict Dangerous Operation in Branch",
+  "target": "branch",
+  "enforcement": "active",
+  "conditions": {
+    "ref_name": {
+      "exclude": [],
+      "include": ["~DEFAULT_BRANCH", "refs/heads/main"]
+    }
+  },
+  "rules": [
+    { "type": "deletion" },
+    { "type": "non_fast_forward" }
+  ]
+}
+EOF
 ```
 
 - GitHub 側に既に説明が設定されている場合は、変更があるときのみ上書き確認する
@@ -118,7 +141,7 @@ rm -rf .claude/skills/bootstrap .agents/skills/bootstrap
   - README.md (プロジェクト情報)
   - AGENTS.md (プロジェクト固有ルール)
   - mise.toml (ツール・タスク)
-  - GitHub 設定 (リポジトリ説明・ブランチ自動削除・Dependabot)
+  - GitHub 設定 (リポジトリ説明・ブランチ自動削除・ブランチ保護・Dependabot)
   - bootstrap スキル削除済み
 
 次のステップ:
