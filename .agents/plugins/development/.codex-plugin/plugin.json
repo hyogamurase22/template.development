@@ -1,11 +1,10 @@
 {
   "name": "development",
-  "version": "0.1.4",
+  "version": "0.1.6",
   "description": "開発作業支援",
   "author": {
     "name": "hyogamurase22"
   },
-  "skills": "./skills/",
   "interface": {
     "displayName": "development",
     "shortDescription": "開発作業支援",

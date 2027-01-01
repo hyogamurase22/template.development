@@ -9,21 +9,21 @@ dependencies:
 - repo_url: hyogamurase22/agent-plugins
   name: development
   host: github.com
-  resolved_commit: a4c8e9665e0ad84bfde145536d54c7b280186075
-  version: 0.1.4
+  resolved_commit: ed29f4c8927d397c16939eddd77bf9976de030d4
+  version: 0.1.6
   virtual_path: plugins/development
   is_virtual: true
   package_type: marketplace_plugin
   deployed_files:
-  - .agents/skills/research
-  - .agents/skills/research/SKILL.md
+  - .agents/skills/kickoff
+  - .agents/skills/kickoff/SKILL.md
   deployed_file_hashes:
-    .agents/skills/research/SKILL.md: sha256:e5e2ab8dc9efeb1f8dd0f3d0efa368daf71aae7ad3801857b3c0dc9e26aab975
-  content_hash: sha256:5525b3e6b05ed23fb32dc47ad8b420b82213adb8d3636770bd53c21dbba1936f
+    .agents/skills/kickoff/SKILL.md: sha256:36f11d63ce24cab0a9d7fffcacf0d47e5675fda0fd2779070592b55046fcb5e0
+  content_hash: sha256:d49cf5f1fa727482590f7abd426776d4bf6d099903fe1a4b9fe370ba6f2f7b12
   native_plugin:
     name: development
     root: .agents/plugins/development
-    fingerprint: sha256:76b57b56baa7582af370b71ae1009dec0b03383bc0fffffe91ceac1f6c41bf68
+    fingerprint: sha256:4ef0d42ad31c5795cef43412f20bd33e5ddf07d518a653d376728823762092fe
     marketplace:
       name: apm-p-eb8ae044
       path: ./.agents/plugins
@@ -50,6 +50,24 @@ deployments:
   content_hash: sha256:e6d33a53a0f8f7a8f8f55e1eded5c3187db0ac22e8b4ea1321682d7d27afbc6c
 - kind: project-relative
   target: antigravity
+  value: .agents/skills/kickoff
+  runtime: null
+  scope: project
+  owners:
+  - hyogamurase22/agent-plugins/plugins/development
+  active_owner: hyogamurase22/agent-plugins/plugins/development
+  content_hash: null
+- kind: project-relative
+  target: antigravity
+  value: .agents/skills/kickoff/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - hyogamurase22/agent-plugins/plugins/development
+  active_owner: hyogamurase22/agent-plugins/plugins/development
+  content_hash: sha256:36f11d63ce24cab0a9d7fffcacf0d47e5675fda0fd2779070592b55046fcb5e0
+- kind: project-relative
+  target: antigravity
   value: .agents/skills/mise
   runtime: null
   scope: project
@@ -66,24 +84,6 @@ deployments:
   - .
   active_owner: .
   content_hash: sha256:935f7885ebb8c7df10364805a59b717dceda192cee014e63ba7c7e6e48341c52
-- kind: project-relative
-  target: antigravity
-  value: .agents/skills/research
-  runtime: null
-  scope: project
-  owners:
-  - hyogamurase22/agent-plugins/plugins/development
-  active_owner: hyogamurase22/agent-plugins/plugins/development
-  content_hash: null
-- kind: project-relative
-  target: antigravity
-  value: .agents/skills/research/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - hyogamurase22/agent-plugins/plugins/development
-  active_owner: hyogamurase22/agent-plugins/plugins/development
-  content_hash: sha256:e5e2ab8dc9efeb1f8dd0f3d0efa368daf71aae7ad3801857b3c0dc9e26aab975
 - kind: project-relative
   target: claude
   value: .claude/skills/bootstrap
